@@ -1,0 +1,19 @@
+name: macOS tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Bash syntax
+        run: |
+          for script in install.sh MacBook.command src/*.sh tests/*.sh; do
+            bash -n "$script"
+          done
+      - name: Build and test with simulated devices
+        run: ./tests/run.sh
